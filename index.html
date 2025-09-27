@@ -1,0 +1,2639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeevan Rekha - Bridging Rural-Urban Healthcare Gap</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Welcome Screen */
+        .welcome-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)),
+                        url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48cGF0dGVybiBpZD0iY2hpbGRyZW4iIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iIzg3Q0VFQiIvPjxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjMwIiBmaWxsPSIjRkZENzAwIiBvcGFjaXR5PSIwLjciLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSJ1cmwoI2NoaWxkcmVuKSIvPjwvc3ZnPg==');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            animation: fadeOut 4s ease-in-out 3s forwards;
+        }
+
+        .welcome-content {
+            text-align: center;
+            color: white;
+            animation: welcomeText 3s ease-in-out;
+        }
+
+        .welcome-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+            font-weight: 700;
+        }
+
+        .welcome-content p {
+            font-size: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+            margin-bottom: 2rem;
+        }
+
+        .welcome-tagline {
+            font-size: 1.2rem;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        @keyframes welcomeText {
+            0% { opacity: 0; transform: translateY(50px); }
+            50% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeOut {
+            0% { opacity: 1; }
+            100% { opacity: 0; pointer-events: none; }
+        }
+
+        /* Main Website */
+        .main-website {
+            opacity: 0;
+            animation: fadeIn 2s ease-in-out 6s forwards;
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        /* Background with overlay */
+        .background-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.9)),
+                        url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48cGF0dGVybiBpZD0iY2hpbGRyZW4iIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iIzg3Q0VFQiIvPjxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjMwIiBmaWxsPSIjRkZENzAwIiBvcGFjaXR5PSIwLjciLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSJ1cmwoI2NoaWxkcmVuKSIvPjwvc3ZnPg==');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            z-index: -1;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            padding: 1rem 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #2c3e50, #3498db);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo::before {
+            content: "🌟";
+            margin-right: 10px;
+            font-size: 1.8rem;
+            -webkit-text-fill-color: initial;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: #3498db;
+            transform: translateY(-2px);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.4s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            color: white;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: #3498db;
+            border: 2px solid #3498db;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 80px;
+            min-height: 100vh;
+        }
+
+        .hero {
+            padding: 120px 0;
+            text-align: center;
+            color: #2c3e50;
+            position: relative;
+        }
+
+        .hero-content {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, #2c3e50, #3498db);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2.5rem;
+            color: #34495e;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Quick Access Panel */
+        .quick-access {
+            padding: 80px 0;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+        }
+
+        .quick-access h2 {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 3rem;
+            color: #2c3e50;
+            font-weight: 700;
+        }
+
+        .quick-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .quick-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(15px);
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .quick-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        .quick-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            color: #2c3e50;
+        }
+
+        .quick-card p {
+            color: #7f8c8d;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 80px 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 3rem;
+            color: #2c3e50;
+            font-weight: 700;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+        .service-card p {
+            color: #7f8c8d;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(15px);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #3498db;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-card h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(44, 62, 80, 0.95);
+            backdrop-filter: blur(20px);
+            color: white;
+            padding: 50px 0 25px 0;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            color: #3498db;
+            font-weight: 600;
+        }
+
+        .footer-section a {
+            color: #bdc3c7;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.8rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #3498db;
+            transform: translateX(5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #34495e;
+            color: #bdc3c7;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            margin: 5% auto;
+            padding: 2.5rem;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 550px;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 32px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close:hover {
+            color: #2c3e50;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid rgba(236, 240, 241, 0.8);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: #3498db;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .services-grid, .features-grid, .quick-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .welcome-content p {
+                font-size: 1.2rem;
+            }
+
+            .hero-content {
+                padding: 2rem;
+                margin: 1rem;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Floating elements animation */
+        .floating {
+            animation: floating 6s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Welcome Screen -->
+    <div class="welcome-screen">
+        <div class="welcome-content">
+            <h1 class="floating">जीवन रेखा</h1>
+            <p>Connecting Hearts, Bridging Healthcare</p>
+            <p class="welcome-tagline">"Every life deserves quality healthcare"</p>
+        </div>
+    </div>
+
+    <!-- Background Overlay -->
+    <div class="background-overlay"></div>
+
+    <!-- Main Website -->
+    <div class="main-website">
+        <!-- Header -->
+        <header>
+            <nav class="container">
+                <div class="logo">Jeevan Rekha</div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#doctors">Doctors</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="auth-buttons">
+                    <a href="#" class="btn btn-secondary" onclick="openModal('loginModal')">Login</a>
+                    <a href="#" class="btn btn-primary" onclick="openModal('registerModal')">Register</a>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Hero Section -->
+            <section class="hero" id="home">
+                <div class="container">
+                    <div class="hero-content floating">
+                        <h1>Bridging Healthcare Dreams</h1>
+                        <p>Connecting rural patients with certified urban doctors through advanced telemedicine technology. Because every heartbeat matters, every dream deserves quality healthcare from anywhere, anytime.</p>
+                        <div class="hero-buttons">
+                            <a href="#" class="btn btn-primary" onclick="openModal('consultationModal')">Start Consultation</a>
+                            <a href="#" class="btn btn-secondary" onclick="openModal('firstAidModal')">First Aid Guide</a>
+                            <a href="#services" class="btn btn-secondary">Explore Services</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Access Panel -->
+            <section class="quick-access">
+                <div class="container">
+                    <h2>Quick Healthcare Access</h2>
+                    <div class="quick-grid">
+                        <div class="quick-card" onclick="openModal('consultationModal')">
+                            <h3>🩺 Video Consultation</h3>
+                            <p>Connect with qualified doctors instantly through high-quality video calls</p>
+                            <div class="btn btn-primary" style="margin-top: 1rem;">Start Now</div>
+                        </div>
+                        <div class="quick-card" onclick="openModal('firstAidModal')">
+                            <h3>🩹 First Aid Guide</h3>
+                            <p>Access emergency care instructions and life-saving guidance</p>
+                            <div class="btn btn-primary" style="margin-top: 1rem;">Access Guide</div>
+                        </div>
+                        <div class="quick-card" onclick="openModal('appointmentModal')">
+                            <h3>📅 Schedule Appointment</h3>
+                            <p>Book future consultations with specialists at your convenience</p>
+                            <div class="btn btn-primary" style="margin-top: 1rem;">Book Now</div>
+                        </div>
+                        <div class="quick-card">
+                            <h3>📋 Health Records</h3>
+                            <p>Secure digital health records accessible anytime, anywhere</p>
+                            <div class="btn btn-primary" style="margin-top: 1rem;">View Records</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Services Section -->
+            <section class="services" id="services">
+                <div class="container">
+                    <h2 class="section-title">Our Healthcare Services</h2>
+                    <div class="services-grid">
+                        <div class="service-card">
+                            <div class="service-icon">🩺</div>
+                            <h3>Telemedicine Consultations</h3>
+                            <p>Connect with certified doctors through high-quality video calls, specially optimized for areas with limited internet connectivity. Get professional medical advice from the comfort of your home.</p>
+                            <a href="#" class="btn btn-primary" onclick="openModal('consultationModal')">Start Consultation</a>
+                        </div>
+                        <div class="service-card">
+                            <div class="service-icon">📋</div>
+                            <h3>Digital Health Records</h3>
+                            <p>Secure, encrypted digital health records that are accessible to you and your healthcare providers anytime, anywhere. Keep track of your medical history seamlessly.</p>
+                            <a href="#" class="btn btn-primary">Manage Records</a>
+                        </div>
+                        <div class="service-card">
+                            <div class="service-icon">🩹</div>
+                            <h3>First Aid Guidance</h3>
+                            <p>Interactive first aid instructions with voice guidance and visual demonstrations for emergency situations. Life-saving knowledge at your fingertips.</p>
+                            <a href="#" class="btn btn-primary" onclick="openModal('firstAidModal')">Access Guide</a>
+                        </div>
+                        <div class="service-card">
+                            <div class="service-icon">📊</div>
+                            <h3>Health Monitoring</h3>
+                            <p>Track vital signs, symptoms, and medication adherence with our comprehensive mobile health monitoring tools and personalized health insights.</p>
+                            <a href="#" class="btn btn-primary">Start Monitoring</a>
+                        </div>
+                        <div class="service-card">
+                            <div class="service-icon">👥</div>
+                            <h3>Specialist Referrals</h3>
+                            <p>Get connected to specialized healthcare professionals when needed. Our network ensures you receive the right care from the right specialist.</p>
+                            <a href="#" class="btn btn-primary">Find Specialists</a>
+                        </div>
+                        <div class="service-card">
+                            <div class="service-icon">🏥</div>
+                            <h3>Hospital Network</h3>
+                            <p>Access to a comprehensive network of hospitals and clinics for referrals and in-person care coordination when remote consultation isn't sufficient.</p>
+                            <a href="#" class="btn btn-primary">Find Hospitals</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section class="features">
+                <div class="container">
+                    <h2 class="section-title">Platform Features</h2>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <h3>🌐 Low-Bandwidth Optimization</h3>
+                            <p>Specially designed to work efficiently even with 2G/3G connections, ensuring healthcare access in the most remote areas.</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>🗣️ Multi-Language Support</h3>
+                            <p>Available in multiple regional languages with voice translation capabilities for better patient-doctor communication.</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>💳 Affordable Healthcare</h3>
+                            <p>Subsidized consultations and flexible payment options including digital wallets and government scheme integration.</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>📱 Mobile-First Design</h3>
+                            <p>Optimized for smartphones with offline capabilities for basic health information and emergency first aid guidance.</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>🔐 Data Security</h3>
+                            <p>End-to-end encrypted communications and HIPAA-compliant data storage ensuring complete patient privacy.</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>⏰ 24/7 Availability</h3>
+                            <p>Round-the-clock access to healthcare services with dedicated support for urgent medical consultations.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h3>Jeevan Rekha</h3>
+                        <p>Bridging the gap between rural patients and urban healthcare professionals through innovative telemedicine solutions. Every life deserves quality healthcare.</p>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Quick Links</h3>
+                        <a href="#home">Home</a>
+                        <a href="#services">Services</a>
+                        <a href="#doctors">Find Doctors</a>
+                        <a href="#about">About Us</a>
+                        <a href="#contact">Contact</a>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Support</h3>
+                        <a href="#">Help Center</a>
+                        <a href="#">Technical Support</a>
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms of Service</a>
+                        <a href="#">Download App</a>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Contact Info</h3>
+                        <p>📞 Support: 1800-XXX-XXXX</p>
+                        <p>📧 support@jeevanrekha.com</p>
+                        <p>🌐 Available 24/7</p>
+                        <p>💙 Serving rural communities</p>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2025 Jeevan Rekha Healthcare Platform. All rights reserved. | Made with ❤️ for Smart India Hackathon</p>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Login Modal -->
+        <div id="loginModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2 style="margin-bottom: 1.5rem; color: #2c3e50;">Login to Jeevan Rekha</h2>
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>Phone Number / Email</label>
+                        <input type="text" placeholder="Enter your phone or email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="Enter your password" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Login as:</label>
+                        <select required>
+                            <option value="">Select Role</option>
+                            <option value="patient">Patient</option>
+                            <option value="doctor">Doctor</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                        <span class="login-text">Login</span>
+                        <span class="loading" style="display: none;"></span>
+                    </button>
+                </form>
+                <p style="text-align: center; margin-top: 1rem;">
+                    Don't have an account? <a href="#" onclick="openModal('registerModal'); closeModal('loginModal')" style="color: #3498db;">Register here</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Register Modal -->
+        <div id="registerModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2 style="margin-bottom: 1.5rem; color: #2c3e50;">Register for Jeevan Rekha</h2>
+                <form onsubmit="handleRegistration(event)">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" placeholder="Enter your phone number" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Register as:</label>
+                        <select required onchange="toggleDoctorFields(this.value)">
+                            <option value="">Select Role</option>
+                            <option value="patient">Patient</option>
+                            <option value="doctor">Doctor</option>
+                        </select>
+                    </div>
+                    <div id="doctorFields" style="display: none;">
+                        <div class="form-group">
+                            <label>Medical License Number</label>
+                            <input type="text" placeholder="Enter license number">
+                        </div>
+                        <div class="form-group">
+                            <label>Specialization</label>
+                            <select>
+                                <option value="">Select Specialization</option>
+                                <option value="general">General Medicine</option>
+                                <option value="cardiology">Cardiology</option>
+                                <option value="neurology">Neurology</option>
+                                <option value="pediatrics">Pediatrics</option>
+                                <option value="orthopedics">Orthopedics</option>
+                                <option value="gynecology">Gynecology</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Location</label>
+                        <input type="text" placeholder="Enter your city/district" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="Create a strong password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Register</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Consultation Modal -->
+        <div id="consultationModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2 style="margin-bottom: 1.5rem; color: #2c3e50;">Book Video Consultation</h2>
+                <form onsubmit="handleConsultation(event)">
+                    <div class="form-group">
+                        <label>Consultation Type</label>
+                        <select required>
+                            <option value="">Select Type</option>
+                            <option value="general">General Consultation</option>
+                            <option value="followup">Follow-up</option>
+                            <option value="second-opinion">Second Opinion</option>
+                            <option value="preventive">Preventive Care</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Preferred Doctor Specialization</label>
+                        <select required>
+                            <option value="">Select Specialization</option>
+                            <option value="general">General Medicine</option>
+                            <option value="cardiology">Cardiology</option>
+                            <option value="neurology">Neurology</option>
+                            <option value="pediatrics">Pediatrics</option>
+                            <option value="orthopedics">Orthopedics</option>
+                            <option value="gynecology">Gynecology</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Symptoms/Concerns</label>
+                        <textarea rows="4" placeholder="Describe your symptoms or health concerns" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Preferred Language</label>
+                        <select required>
+                            <option value="english">English</option>
+                            <option value="hindi">Hindi</option>
+                            <option value="bengali">Bengali</option>
+                            <option value="tamil">Tamil</option>
+                            <option value="telugu">Telugu</option>
+                            <option value="marathi">Marathi</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Connection Type</label>
+                        <select required onchange="showConnectionInfo(this.value)">
+                            <option value="">Select Connection</option>
+                            <option value="high">High-Speed Internet (Video Call)</option>
+                            <option value="low">Low-Speed Internet (Audio + Text)</option>
+                            <option value="offline">Offline (Store & Forward)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Find Available Doctor</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- First Aid Modal -->
+        <div id="firstAidModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2 style="margin-bottom: 1.5rem; color: #2c3e50;">🩹 First Aid Guide</h2>
+                <div class="form-group">
+                    <label>Select Emergency Situation</label>
+                    <select onchange="showFirstAidGuide(this.value)" required>
+                        <option value="">Choose a situation</option>
+                        <option value="cpr">CPR (Cardiopulmonary Resuscitation)</option>
+                        <option value="choking">Choking</option>
+                        <option value="bleeding">Heavy Bleeding</option>
+                        <option value="burns">Burns</option>
+                        <option value="fracture">Bone Fracture</option>
+                        <option value="stroke">Stroke</option>
+                        <option value="heart-attack">Heart Attack</option>
+                        <option value="poisoning">Poisoning</option>
+                    </select>
+                </div>
+                <div id="firstAidContent" style="margin-top: 1rem; padding: 1rem; background: rgba(248, 249, 250, 0.9); border-radius: 12px; display: none; backdrop-filter: blur(10px);">
+                    <!-- First aid instructions will be displayed here -->
+                </div>
+                <button onclick="startVoiceGuide()" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">🔊 Start Voice Guide</button>
+            </div>
+        </div>
+
+        <!-- Appointment Modal -->
+        <div id="appointmentModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2 style="margin-bottom: 1.5rem; color: #2c3e50;">📅 Schedule Appointment</h2>
+                <form onsubmit="handleAppointment(event)">
+                    <div class="form-group">
+                        <label>Doctor Specialization</label>
+                        <select required>
+                            <option value="">Select Specialization</option>
+                            <option value="general">General Medicine</option>
+                            <option value="cardiology">Cardiology</option>
+                            <option value="neurology">Neurology</option>
+                            <option value="pediatrics">Pediatrics</option>
+                            <option value="orthopedics">Orthopedics</option>
+                            <option value="gynecology">Gynecology</option>
+                            <option value="dermatology">Dermatology</option>
+                            <option value="psychiatry">Psychiatry</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Preferred Date</label>
+                        <input type="date" required min="">
+                    </div>
+                    <div class="form-group">
+                        <label>Preferred Time</label>
+                        <select required>
+                            <option value="">Select Time</option>
+                            <option value="09:00">9:00 AM</option>
+                            <option value="10:00">10:00 AM</option>
+                            <option value="11:00">11:00 AM</option>
+                            <option value="14:00">2:00 PM</option>
+                            <option value="15:00">3:00 PM</option>
+                            <option value="16:00">4:00 PM</option>
+                            <option value="17:00">5:00 PM</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Reason for Visit</label>
+                        <textarea rows="3" placeholder="Briefly describe your health concern" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Consultation Type</label>
+                        <select required>
+                            <option value="">Select Type</option>
+                            <option value="video">Video Consultation</option>
+                            <option value="audio">Audio Call</option>
+                            <option value="chat">Chat Consultation</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Schedule Appointment</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+// API Configuration
+const API_BASE = 'http://localhost:3000/api';
+let authToken = localStorage.getItem('jeevan_rekha_token');
+let currentUser = JSON.parse(localStorage.getItem('jeevan_rekha_user') || '{}');
+
+// Set minimum date to today for appointment booking
+document.addEventListener('DOMContentLoaded', function() {
+    const today = new Date().toISOString().split('T')[0];
+    const dateInput = document.querySelector('#appointmentModal input[type="date"]');
+    if (dateInput) {
+        dateInput.min = today;
+    }
+    
+    // Update UI if user is logged in
+    if (authToken && currentUser.name) {
+        updateUIForLoggedInUser();
+    }
+});
+
+// API Helper Functions
+async function apiCall(endpoint, method = 'GET', data = null, useAuth = false) {
+    const options = {
+        method: method,
+        headers: {
+            'Content-Type': 'application/json',
+        }
+    };
+    
+    if (useAuth && authToken) {
+        options.headers['Authorization'] = `Bearer ${authToken}`;
+    }
+    
+    if (data && method !== 'GET') {
+        options.body = JSON.stringify(data);
+    }
+    
+    try {
+        const response = await fetch(`${API_BASE}${endpoint}`, options);
+        const result = await response.json();
+        
+        if (!response.ok) {
+            throw new Error(result.error || 'API call failed');
+        }
+        
+        return result;
+    } catch (error) {
+        console.error('API Error:', error);
+        throw error;
+    }
+}
+
+// Updated Authentication Functions
+async function handleLogin(e) {
+    e.preventDefault();
+    const form = e.target;
+    const button = form.querySelector('button[type="submit"]');
+    const loginText = button.querySelector('.login-text');
+    const loading = button.querySelector('.loading');
+    
+    loginText.style.display = 'none';
+    loading.style.display = 'inline-block';
+    
+    try {
+        const loginData = {
+            emailOrPhone: form.querySelector('input[type="text"]').value,
+            password: form.querySelector('input[type="password"]').value,
+            userType: form.querySelector('select').value
+        };
+        
+        const result = await apiCall('/auth/login', 'POST', loginData);
+        
+        // Store authentication data
+        localStorage.setItem('jeevan_rekha_token', result.token);
+        localStorage.setItem('jeevan_rekha_user', JSON.stringify(result.user));
+        authToken = result.token;
+        currentUser = result.user;
+        
+        alert(`Welcome ${result.user.name}! You have been logged in successfully.`);
+        updateUIForLoggedInUser();
+        closeModal('loginModal');
+        
+    } catch (error) {
+        alert('Login failed: ' + error.message);
+    } finally {
+        loginText.style.display = 'inline';
+        loading.style.display = 'none';
+    }
+}
+
+// Updated Registration Function
+async function handleRegistration(e) {
+    e.preventDefault();
+    const form = e.target;
+    
+    try {
+        const userType = form.querySelector('select[required]').value;
+        
+        let registrationData = {
+            fullName: form.querySelector('input[placeholder*="name"]').value,
+            email: form.querySelector('input[type="email"]').value,
+            phone: form.querySelector('input[type="tel"]').value,
+            password: form.querySelector('input[type="password"]').value,
+        };
+        
+        if (userType === 'patient') {
+            registrationData = {
+                ...registrationData,
+                district: form.querySelector('input[placeholder*="location"]').value || 'Wardha',
+                state: 'Maharashtra',
+                gender: 'male', // Default, you can add gender selection
+                preferredLanguage: 'hindi'
+            };
+        } else if (userType === 'doctor') {
+            const doctorFields = document.getElementById('doctorFields');
+            registrationData = {
+                ...registrationData,
+                medicalLicenseNumber: doctorFields.querySelector('input[placeholder*="license"]').value,
+                specialization: doctorFields.querySelector('select').value,
+                qualification: 'MBBS',
+                city: form.querySelector('input[placeholder*="location"]').value || 'Mumbai',
+                state: 'Maharashtra',
+                languagesSpoken: ['hindi', 'english']
+            };
+        }
+        
+        const result = await apiCall(`/auth/register/${userType}`, 'POST', registrationData);
+        
+        alert(result.message);
+        closeModal('registerModal');
+        
+        if (userType === 'patient') {
+            setTimeout(() => {
+                openModal('loginModal');
+            }, 1000);
+        }
+        
+    } catch (error) {
+        alert('Registration failed: ' + error.message);
+    }
+}
+
+// Updated Consultation Booking
+async function handleConsultation(e) {
+    e.preventDefault();
+    
+    if (!authToken) {
+        alert('Please login first to book a consultation.');
+        openModal('loginModal');
+        return;
+    }
+    
+    const form = e.target;
+    
+    try {
+        const specialization = form.querySelectorAll('select')[1].value; // Specialization select
+        const doctors = await apiCall(`/doctors/available/${specialization}`);
+        
+        if (doctors.doctors.length === 0) {
+            alert('No doctors available for this specialization. Please try another specialty.');
+            return;
+        }
+        
+        const selectedDoctor = doctors.doctors[0];
+        
+        const consultationData = {
+            doctorId: selectedDoctor.doctor_id,
+            consultationType: form.querySelectorAll('select')[0].value,
+            symptoms: form.querySelector('textarea').value,
+            scheduledDate: new Date().toISOString().split('T')[0],
+            scheduledTime: '10:00',
+            connectionType: form.querySelectorAll('select')[4] ? form.querySelectorAll('select')[4].value : 'video',
+            preferredLanguage: form.querySelectorAll('select')[3].value
+        };
+        
+        const result = await apiCall('/consultations/book', 'POST', consultationData, true);
+        
+        alert(`Consultation booked successfully with Dr. ${selectedDoctor.full_name}!\nConsultation Fee: ₹${result.fee}\nYou will receive confirmation details shortly.`);
+        closeModal('consultationModal');
+        
+    } catch (error) {
+        alert('Booking failed: ' + error.message);
+    }
+}
+
+// Updated Appointment Scheduling
+async function handleAppointment(e) {
+    e.preventDefault();
+    
+    if (!authToken) {
+        alert('Please login first to schedule an appointment.');
+        openModal('loginModal');
+        return;
+    }
+    
+    const form = e.target;
+    
+    try {
+        const appointmentData = {
+            specializationRequired: form.querySelectorAll('select')[0].value,
+            preferredDate: form.querySelector('input[type="date"]').value,
+            preferredTime: form.querySelectorAll('select')[1].value,
+            reasonForVisit: form.querySelector('textarea').value,
+            consultationType: form.querySelectorAll('select')[2].value,
+            preferredLanguage: 'hindi'
+        };
+        
+        const result = await apiCall('/appointments/request', 'POST', appointmentData, true);
+        
+        alert('Appointment request submitted successfully! Our team will assign a doctor and confirm your appointment within 24 hours.');
+        closeModal('appointmentModal');
+        
+    } catch (error) {
+        alert('Appointment request failed: ' + error.message);
+    }
+}
+
+// Update UI for logged-in users
+function updateUIForLoggedInUser() {
+    const authButtons = document.querySelector('.auth-buttons');
+    if (authButtons && currentUser.name) {
+        authButtons.innerHTML = `
+            <span style="color: #2c3e50; margin-right: 1rem;">Welcome, ${currentUser.name}</span>
+            <button class="btn btn-secondary" onclick="logout()">Logout</button>
+        `;
+    }
+}
+
+// Logout function
+function logout() {
+    localStorage.removeItem('jeevan_rekha_token');
+    localStorage.removeItem('jeevan_rekha_user');
+    authToken = null;
+    currentUser = {};
+    location.reload();
+}
+
+// Load first aid guide from database
+async function showFirstAidGuide(situation) {
+    try {
+        const result = await apiCall(`/first-aid/${situation}`);
+        const guide = result.guide;
+        const content = document.getElementById('firstAidContent');
+        
+        content.innerHTML = `
+            <h3 style="color: #e74c3c; margin-bottom: 1rem; font-weight: 600;">${guide.title}</h3>
+            <div style="background: rgba(255, 255, 255, 0.9); padding: 1.5rem; border-radius: 8px; border-left: 4px solid #e74c3c;">
+                ${guide.steps.map((step, index) => `<p style="margin-bottom: 0.8rem; font-size: 0.95rem; line-height: 1.5;"><strong>${index + 1}.</strong> ${step}</p>`).join('')}
+            </div>
+            <div style="margin-top: 1rem; padding: 1rem; background: rgba(255, 243, 205, 0.9); border-radius: 8px; border-left: 4px solid #ffc107;">
+                <strong>⚠️ Important:</strong> These are basic emergency guidelines. Always seek professional medical help for serious situations. Estimated time: ${guide.estimated_time_minutes || 'N/A'} minutes.
+            </div>
+        `;
+        content.style.display = 'block';
+    } catch (error) {
+        console.error('Failed to load first aid guide:', error);
+        // Fallback to hardcoded guide (keep your existing showFirstAidGuide function as backup)
+        showFirstAidGuideOffline(situation);
+    }
+}
+
+// Keep all other existing functions (modal handling, voice guide, etc.)
+function openModal(modalId) {
+    document.getElementById(modalId).style.display = 'block';
+    document.body.style.overflow = 'hidden';
+}
+
+function closeModal(modalId) {
+    document.getElementById(modalId).style.display = 'none';
+    document.body.style.overflow = 'auto';
+}
+
+// Close modal when clicking on close button or outside modal
+document.addEventListener('click', function(e) {
+    if (e.target.classList.contains('close')) {
+        const modal = e.target.closest('.modal');
+        if (modal) {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+    }
+    if (e.target.classList.contains('modal')) {
+        e.target.style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+});
+
+// Toggle doctor fields based on role selection
+function toggleDoctorFields(role) {
+    const doctorFields = document.getElementById('doctorFields');
+    if (role === 'doctor') {
+        doctorFields.style.display = 'block';
+    } else {
+        doctorFields.style.display = 'none';
+    }
+}
+
+// Voice guide functionality
+function startVoiceGuide() {
+    if ('speechSynthesis' in window) {
+        const selectedSituation = document.querySelector('#firstAidModal select').value;
+        if (selectedSituation) {
+            const msg = new SpeechSynthesisUtterance('Starting voice guided first aid instructions. Please listen carefully and follow each step.');
+            msg.rate = 0.8;
+            msg.volume = 0.8;
+            window.speechSynthesis.speak(msg);
+        } else {
+            alert('Please select an emergency situation first to start voice guidance.');
+        }
+    } else {
+        alert('Voice guide functionality will provide step-by-step audio instructions for emergency first aid procedures.');
+    }
+}
+
+// Connection info for consultation
+function showConnectionInfo(connectionType) {
+    const info = {
+        'high': 'High-quality video consultation with screen sharing capabilities.',
+        'low': 'Audio consultation with text messaging optimized for 2G/3G networks.',
+        'offline': 'Store your symptoms locally, forwarded when connection becomes available.'
+    };
+    
+    if (info[connectionType]) {
+        alert(`Connection Info: ${info[connectionType]}`);
+    }
+}
+
+// Smooth scrolling for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        if (this.getAttribute('href') !== '#') {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        }
+    });
+});
+
+// Fallback first aid guide (keep your existing implementation)
+function showFirstAidGuideOffline(situation) {
+    const content = document.getElementById('firstAidContent');
+    const guides = {
+        'cpr': {
+            title: 'CPR (Cardiopulmonary Resuscitation)',
+            steps: [
+                'Check responsiveness - tap shoulders and shout "Are you okay?"',
+                'Call for emergency help immediately',
+                'Place hands on center of chest, between nipples',
+                'Push hard and fast at least 2 inches deep',
+                'Give 30 chest compressions at 100-120 per minute',
+                'Tilt head back, lift chin, give 2 rescue breaths',
+                'Continue cycles of 30 compressions and 2 breaths until help arrives'
+            ]
+        },
+        'choking': {
+            title: 'Choking Emergency Response',
+            steps: [
+                'Ask "Are you choking?" - if they can speak/cough, encourage coughing',
+                'If unable to speak/cough/breathe, perform back blows',
+                'Stand behind person, lean them forward',
+                'Give 5 sharp back blows between shoulder blades with heel of hand',
+                'If unsuccessful, perform abdominal thrusts (Heimlich maneuver)',
+                'Stand behind, place hands above navel, thrust inward and upward',
+                'Alternate 5 back blows and 5 abdominal thrusts until object is expelled'
+            ]
+        },
+        'bleeding': {
+            title: 'Heavy Bleeding Control',
+            steps: [
+                'Apply direct pressure to wound with clean cloth or bandage',
+                'If cloth soaks through, add more layers (don\'t remove first layer)',
+                'Elevate injured area above heart level if possible',
+                'If bleeding doesn\'t stop, apply pressure to pressure points',
+                'Never remove objects stuck in wound - stabilize them instead',
+                'Call for emergency help if bleeding is severe',
+                'Treat for shock - lay person down, elevate legs, keep warm'
+            ]
+        }
+    };
+
+    if (guides[situation]) {
+        const guide = guides[situation];
+        content.innerHTML = `
+            <h3 style="color: #e74c3c; margin-bottom: 1rem; font-weight: 600;">${guide.title}</h3>
+            <div style="background: rgba(255, 255, 255, 0.9); padding: 1.5rem; border-radius: 8px; border-left: 4px solid #e74c3c;">
+                ${guide.steps.map((step, index) => `<p style="margin-bottom: 0.8rem; font-size: 0.95rem; line-height: 1.5;"><strong>${index + 1}.</strong> ${step}</p>`).join('')}
+            </div>
+            <div style="margin-top: 1rem; padding: 1rem; background: rgba(255, 243, 205, 0.9); border-radius: 8px; border-left: 4px solid #ffc107;">
+                <strong>⚠️ Important:</strong> These are basic emergency guidelines. Always seek professional medical help for serious situations.
+            </div>
+        `;
+        content.style.display = 'block';
+    }
+}
+</script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeevan Rekha - Bridging Rural-Urban Healthcare Gap</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Welcome Screen */
+        .welcome-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)),
+                        url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48cGF0dGVybiBpZD0iY2hpbGRyZW4iIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iIzg3Q0VFQiIvPjxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjMwIiBmaWxsPSIjRkZENzAwIiBvcGFjaXR5PSIwLjciLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSJ1cmwoI2NoaWxkcmVuKSIvPjwvc3ZnPg==');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            animation: fadeOut 4s ease-in-out 3s forwards;
+        }
+
+        .welcome-content {
+            text-align: center;
+            color: white;
+            animation: welcomeText 3s ease-in-out;
+        }
+
+        .welcome-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+            font-weight: 700;
+        }
+
+        .welcome-content p {
+            font-size: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+            margin-bottom: 2rem;
+        }
+
+        .welcome-tagline {
+            font-size: 1.2rem;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        @keyframes welcomeText {
+            0% { opacity: 0; transform: translateY(50px); }
+            50% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeOut {
+            0% { opacity: 1; }
+            100% { opacity: 0; pointer-events: none; }
+        }
+
+        /* Main Website */
+        .main-website {
+            opacity: 0;
+            animation: fadeIn 2s ease-in-out 6s forwards;
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        /* Background with overlay */
+        .background-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.9)),
+                        url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48cGF0dGVybiBpZD0iY2hpbGRyZW4iIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iIzg3Q0VFQiIvPjxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjMwIiBmaWxsPSIjRkZENzAwIiBvcGFjaXR5PSIwLjciLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSJ1cmwoI2NoaWxkcmVuKSIvPjwvc3ZnPg==');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            z-index: -1;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            padding: 1rem 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #2c3e50, #3498db);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo::before {
+            content: "🌟";
+            margin-right: 10px;
+            font-size: 1.8rem;
+            -webkit-text-fill-color: initial;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: #3498db;
+            transform: translateY(-2px);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.4s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            color: white;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: #3498db;
+            border: 2px solid #3498db;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 80px;
+            min-height: 100vh;
+        }
+
+        .hero {
+            padding: 120px 0;
+            text-align: center;
+            color: #2c3e50;
+            position: relative;
+        }
+
+        .hero-content {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, #2c3e50, #3498db);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2.5rem;
+            color: #34495e;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Quick Access Panel */
+        .quick-access {
+            padding: 80px 0;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+        }
+
+        .quick-access h2 {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 3rem;
+            color: #2c3e50;
+            font-weight: 700;
+        }
+
+        .quick-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .quick-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(15px);
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .quick-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        .quick-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            color: #2c3e50;
+        }
+
+        .quick-card p {
+            color: #7f8c8d;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 80px 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 3rem;
+            color: #2c3e50;
+            font-weight: 700;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+        .service-card p {
+            color: #7f8c8d;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(15px);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #3498db;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-card h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(44, 62, 80, 0.95);
+            backdrop-filter: blur(20px);
+            color: white;
+            padding: 50px 0 25px 0;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            color: #3498db;
+            font-weight: 600;
+        }
+
+        .footer-section a {
+            color: #bdc3c7;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.8rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #3498db;
+            transform: translateX(5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #34495e;
+            color: #bdc3c7;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            margin: 5% auto;
+            padding: 2.5rem;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 550px;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 32px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close:hover {
+            color: #2c3e50;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid rgba(236, 240, 241, 0.8);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: #3498db;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .services-grid, .features-grid, .quick-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .welcome-content p {
+                font-size: 1.2rem;
+            }
+
+            .hero-content {
+                padding: 2rem;
+                margin: 1rem;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Floating elements animation */
+        .floating {
+            animation: floating 6s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Welcome Screen -->
+    <div class="welcome-screen">
+        <div class="welcome-content">
+            <h1 class="floating">जीवन रेखा</h1>
+            <p>Connecting Hearts, Bridging Healthcare</p>
+            <p class="welcome-tagline">"Every life deserves quality healthcare"</p>
+        </div>
+    </div>
+
+    <!-- Background Overlay -->
+    <div class="background-overlay"></div>
+
+    <!-- Main Website -->
+    <div class="main-website">
+        <!-- Header -->
+        <header>
+            <nav class="container">
+                <div class="logo">Jeevan Rekha</div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#doctors">Doctors</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="auth-buttons">
+                    <a href="#" class="btn btn-secondary" onclick="openModal('loginModal')">Login</a>
+                    <a href="#" class="btn btn-primary" onclick="openModal('registerModal')">Register</a>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Hero Section -->
+            <section class="hero" id="home">
+                <div class="container">
+                    <div class="hero-content floating">
+                        <h1>Bridging Healthcare Dreams</h1>
+                        <p>Connecting rural patients with certified urban doctors through advanced telemedicine technology. Because every heartbeat matters, every dream deserves quality healthcare from anywhere, anytime.</p>
+                        <div class="hero-buttons">
+                            <a href="#" class="btn btn-primary" onclick="openModal('consultationModal')">Start Consultation</a>
+                            <a href="#" class="btn btn-secondary" onclick="openModal('firstAidModal')">First Aid Guide</a>
+                            <a href="#services" class="btn btn-secondary">Explore Services</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Access Panel -->
+            <section class="quick-access">
+                <div class="container">
+                    <h2>Quick Healthcare Access</h2>
+                    <div class="quick-grid">
+                        <div class="quick-card" onclick="openModal('consultationModal')">
+                            <h3>🩺 Video Consultation</h3>
+                            <p>Connect with qualified doctors instantly through high-quality video calls</p>
+                            <div class="btn btn-primary" style="margin-top: 1rem;">Start Now</div>
+                        </div>
+                        <div class="quick-card" onclick="openModal('firstAidModal')">
+                            <h3>🩹 First Aid Guide</h3>
+                            <p>Access emergency care instructions and life-saving guidance</p>
+                            <div class="btn btn-primary" style="margin-top: 1rem;">Access Guide</div>
+                        </div>
+                        <div class="quick-card" onclick="openModal('appointmentModal')">
+                            <h3>📅 Schedule Appointment</h3>
+                            <p>Book future consultations with specialists at your convenience</p>
+                            <div class="btn btn-primary" style="margin-top: 1rem;">Book Now</div>
+                        </div>
+                        <div class="quick-card">
+                            <h3>📋 Health Records</h3>
+                            <p>Secure digital health records accessible anytime, anywhere</p>
+                            <div class="btn btn-primary" style="margin-top: 1rem;">View Records</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Services Section -->
+            <section class="services" id="services">
+                <div class="container">
+                    <h2 class="section-title">Our Healthcare Services</h2>
+                    <div class="services-grid">
+                        <div class="service-card">
+                            <div class="service-icon">🩺</div>
+                            <h3>Telemedicine Consultations</h3>
+                            <p>Connect with certified doctors through high-quality video calls, specially optimized for areas with limited internet connectivity. Get professional medical advice from the comfort of your home.</p>
+                            <a href="#" class="btn btn-primary" onclick="openModal('consultationModal')">Start Consultation</a>
+                        </div>
+                        <div class="service-card">
+                            <div class="service-icon">📋</div>
+                            <h3>Digital Health Records</h3>
+                            <p>Secure, encrypted digital health records that are accessible to you and your healthcare providers anytime, anywhere. Keep track of your medical history seamlessly.</p>
+                            <a href="#" class="btn btn-primary">Manage Records</a>
+                        </div>
+                        <div class="service-card">
+                            <div class="service-icon">🩹</div>
+                            <h3>First Aid Guidance</h3>
+                            <p>Interactive first aid instructions with voice guidance and visual demonstrations for emergency situations. Life-saving knowledge at your fingertips.</p>
+                            <a href="#" class="btn btn-primary" onclick="openModal('firstAidModal')">Access Guide</a>
+                        </div>
+                        <div class="service-card">
+                            <div class="service-icon">📊</div>
+                            <h3>Health Monitoring</h3>
+                            <p>Track vital signs, symptoms, and medication adherence with our comprehensive mobile health monitoring tools and personalized health insights.</p>
+                            <a href="#" class="btn btn-primary">Start Monitoring</a>
+                        </div>
+                        <div class="service-card">
+                            <div class="service-icon">👥</div>
+                            <h3>Specialist Referrals</h3>
+                            <p>Get connected to specialized healthcare professionals when needed. Our network ensures you receive the right care from the right specialist.</p>
+                            <a href="#" class="btn btn-primary">Find Specialists</a>
+                        </div>
+                        <div class="service-card">
+                            <div class="service-icon">🏥</div>
+                            <h3>Hospital Network</h3>
+                            <p>Access to a comprehensive network of hospitals and clinics for referrals and in-person care coordination when remote consultation isn't sufficient.</p>
+                            <a href="#" class="btn btn-primary">Find Hospitals</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section class="features">
+                <div class="container">
+                    <h2 class="section-title">Platform Features</h2>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <h3>🌐 Low-Bandwidth Optimization</h3>
+                            <p>Specially designed to work efficiently even with 2G/3G connections, ensuring healthcare access in the most remote areas.</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>🗣️ Multi-Language Support</h3>
+                            <p>Available in multiple regional languages with voice translation capabilities for better patient-doctor communication.</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>💳 Affordable Healthcare</h3>
+                            <p>Subsidized consultations and flexible payment options including digital wallets and government scheme integration.</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>📱 Mobile-First Design</h3>
+                            <p>Optimized for smartphones with offline capabilities for basic health information and emergency first aid guidance.</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>🔐 Data Security</h3>
+                            <p>End-to-end encrypted communications and HIPAA-compliant data storage ensuring complete patient privacy.</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>⏰ 24/7 Availability</h3>
+                            <p>Round-the-clock access to healthcare services with dedicated support for urgent medical consultations.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h3>Jeevan Rekha</h3>
+                        <p>Bridging the gap between rural patients and urban healthcare professionals through innovative telemedicine solutions. Every life deserves quality healthcare.</p>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Quick Links</h3>
+                        <a href="#home">Home</a>
+                        <a href="#services">Services</a>
+                        <a href="#doctors">Find Doctors</a>
+                        <a href="#about">About Us</a>
+                        <a href="#contact">Contact</a>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Support</h3>
+                        <a href="#">Help Center</a>
+                        <a href="#">Technical Support</a>
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms of Service</a>
+                        <a href="#">Download App</a>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Contact Info</h3>
+                        <p>📞 Support: 1800-XXX-XXXX</p>
+                        <p>📧 support@jeevanrekha.com</p>
+                        <p>🌐 Available 24/7</p>
+                        <p>💙 Serving rural communities</p>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2025 Jeevan Rekha Healthcare Platform. All rights reserved. | Made with ❤️ for Smart India Hackathon</p>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Login Modal -->
+        <div id="loginModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2 style="margin-bottom: 1.5rem; color: #2c3e50;">Login to Jeevan Rekha</h2>
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>Phone Number / Email</label>
+                        <input type="text" placeholder="Enter your phone or email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="Enter your password" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Login as:</label>
+                        <select required>
+                            <option value="">Select Role</option>
+                            <option value="patient">Patient</option>
+                            <option value="doctor">Doctor</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                        <span class="login-text">Login</span>
+                        <span class="loading" style="display: none;"></span>
+                    </button>
+                </form>
+                <p style="text-align: center; margin-top: 1rem;">
+                    Don't have an account? <a href="#" onclick="openModal('registerModal'); closeModal('loginModal')" style="color: #3498db;">Register here</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Register Modal -->
+        <div id="registerModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2 style="margin-bottom: 1.5rem; color: #2c3e50;">Register for Jeevan Rekha</h2>
+                <form onsubmit="handleRegistration(event)">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" placeholder="Enter your phone number" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Register as:</label>
+                        <select required onchange="toggleDoctorFields(this.value)">
+                            <option value="">Select Role</option>
+                            <option value="patient">Patient</option>
+                            <option value="doctor">Doctor</option>
+                        </select>
+                    </div>
+                    <div id="doctorFields" style="display: none;">
+                        <div class="form-group">
+                            <label>Medical License Number</label>
+                            <input type="text" placeholder="Enter license number">
+                        </div>
+                        <div class="form-group">
+                            <label>Specialization</label>
+                            <select>
+                                <option value="">Select Specialization</option>
+                                <option value="general">General Medicine</option>
+                                <option value="cardiology">Cardiology</option>
+                                <option value="neurology">Neurology</option>
+                                <option value="pediatrics">Pediatrics</option>
+                                <option value="orthopedics">Orthopedics</option>
+                                <option value="gynecology">Gynecology</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Location</label>
+                        <input type="text" placeholder="Enter your city/district" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="Create a strong password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Register</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Consultation Modal -->
+        <div id="consultationModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2 style="margin-bottom: 1.5rem; color: #2c3e50;">Book Video Consultation</h2>
+                <form onsubmit="handleConsultation(event)">
+                    <div class="form-group">
+                        <label>Consultation Type</label>
+                        <select required>
+                            <option value="">Select Type</option>
+                            <option value="general">General Consultation</option>
+                            <option value="followup">Follow-up</option>
+                            <option value="second-opinion">Second Opinion</option>
+                            <option value="preventive">Preventive Care</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Preferred Doctor Specialization</label>
+                        <select required>
+                            <option value="">Select Specialization</option>
+                            <option value="general">General Medicine</option>
+                            <option value="cardiology">Cardiology</option>
+                            <option value="neurology">Neurology</option>
+                            <option value="pediatrics">Pediatrics</option>
+                            <option value="orthopedics">Orthopedics</option>
+                            <option value="gynecology">Gynecology</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Symptoms/Concerns</label>
+                        <textarea rows="4" placeholder="Describe your symptoms or health concerns" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Preferred Language</label>
+                        <select required>
+                            <option value="english">English</option>
+                            <option value="hindi">Hindi</option>
+                            <option value="bengali">Bengali</option>
+                            <option value="tamil">Tamil</option>
+                            <option value="telugu">Telugu</option>
+                            <option value="marathi">Marathi</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Connection Type</label>
+                        <select required onchange="showConnectionInfo(this.value)">
+                            <option value="">Select Connection</option>
+                            <option value="high">High-Speed Internet (Video Call)</option>
+                            <option value="low">Low-Speed Internet (Audio + Text)</option>
+                            <option value="offline">Offline (Store & Forward)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Find Available Doctor</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- First Aid Modal -->
+        <div id="firstAidModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2 style="margin-bottom: 1.5rem; color: #2c3e50;">🩹 First Aid Guide</h2>
+                <div class="form-group">
+                    <label>Select Emergency Situation</label>
+                    <select onchange="showFirstAidGuide(this.value)" required>
+                        <option value="">Choose a situation</option>
+                        <option value="cpr">CPR (Cardiopulmonary Resuscitation)</option>
+                        <option value="choking">Choking</option>
+                        <option value="bleeding">Heavy Bleeding</option>
+                        <option value="burns">Burns</option>
+                        <option value="fracture">Bone Fracture</option>
+                        <option value="stroke">Stroke</option>
+                        <option value="heart-attack">Heart Attack</option>
+                        <option value="poisoning">Poisoning</option>
+                    </select>
+                </div>
+                <div id="firstAidContent" style="margin-top: 1rem; padding: 1rem; background: rgba(248, 249, 250, 0.9); border-radius: 12px; display: none; backdrop-filter: blur(10px);">
+                    <!-- First aid instructions will be displayed here -->
+                </div>
+                <button onclick="startVoiceGuide()" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">🔊 Start Voice Guide</button>
+            </div>
+        </div>
+
+        <!-- Appointment Modal -->
+        <div id="appointmentModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2 style="margin-bottom: 1.5rem; color: #2c3e50;">📅 Schedule Appointment</h2>
+                <form onsubmit="handleAppointment(event)">
+                    <div class="form-group">
+                        <label>Doctor Specialization</label>
+                        <select required>
+                            <option value="">Select Specialization</option>
+                            <option value="general">General Medicine</option>
+                            <option value="cardiology">Cardiology</option>
+                            <option value="neurology">Neurology</option>
+                            <option value="pediatrics">Pediatrics</option>
+                            <option value="orthopedics">Orthopedics</option>
+                            <option value="gynecology">Gynecology</option>
+                            <option value="dermatology">Dermatology</option>
+                            <option value="psychiatry">Psychiatry</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Preferred Date</label>
+                        <input type="date" required min="">
+                    </div>
+                    <div class="form-group">
+                        <label>Preferred Time</label>
+                        <select required>
+                            <option value="">Select Time</option>
+                            <option value="09:00">9:00 AM</option>
+                            <option value="10:00">10:00 AM</option>
+                            <option value="11:00">11:00 AM</option>
+                            <option value="14:00">2:00 PM</option>
+                            <option value="15:00">3:00 PM</option>
+                            <option value="16:00">4:00 PM</option>
+                            <option value="17:00">5:00 PM</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Reason for Visit</label>
+                        <textarea rows="3" placeholder="Briefly describe your health concern" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Consultation Type</label>
+                        <select required>
+                            <option value="">Select Type</option>
+                            <option value="video">Video Consultation</option>
+                            <option value="audio">Audio Call</option>
+                            <option value="chat">Chat Consultation</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Schedule Appointment</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Set minimum date to today for appointment booking
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date().toISOString().split('T')[0];
+            const dateInput = document.querySelector('#appointmentModal input[type="date"]');
+            if (dateInput) {
+                dateInput.min = today;
+            }
+        });
+
+        // Modal functionality
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking on close button or outside modal
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('close')) {
+                const modal = e.target.closest('.modal');
+                if (modal) {
+                    modal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            }
+            if (e.target.classList.contains('modal')) {
+                e.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Handle login
+        function handleLogin(e) {
+            e.preventDefault();
+            const button = e.target.querySelector('button');
+            const loginText = button.querySelector('.login-text');
+            const loading = button.querySelector('.loading');
+            
+            loginText.style.display = 'none';
+            loading.style.display = 'inline-block';
+            
+            setTimeout(() => {
+                alert('Login successful! Welcome to Jeevan Rekha Healthcare Platform.');
+                loginText.style.display = 'inline';
+                loading.style.display = 'none';
+                closeModal('loginModal');
+            }, 2000);
+        }
+
+        // Handle registration
+        function handleRegistration(e) {
+            e.preventDefault();
+            alert('Registration successful! Welcome to the Jeevan Rekha family. You can now access all our healthcare services.');
+            closeModal('registerModal');
+        }
+
+        // Toggle doctor fields based on role selection
+        function toggleDoctorFields(role) {
+            const doctorFields = document.getElementById('doctorFields');
+            if (role === 'doctor') {
+                doctorFields.style.display = 'block';
+            } else {
+                doctorFields.style.display = 'none';
+            }
+        }
+
+        // Handle consultation booking
+        function handleConsultation(e) {
+            e.preventDefault();
+            alert('🩺 Finding available doctors based on your preferences... You will be connected with a certified healthcare professional shortly.');
+            closeModal('consultationModal');
+        }
+
+        // Handle appointment scheduling
+        function handleAppointment(e) {
+            e.preventDefault();
+            alert('📅 Appointment request submitted successfully! We will confirm your appointment based on doctor availability and send you the details via SMS and email.');
+            closeModal('appointmentModal');
+        }
+
+        // First aid guide functionality
+        function showFirstAidGuide(situation) {
+            const content = document.getElementById('firstAidContent');
+            const guides = {
+                'cpr': {
+                    title: 'CPR (Cardiopulmonary Resuscitation)',
+                    steps: [
+                        '1. Check responsiveness - tap shoulders and shout "Are you okay?"',
+                        '2. Call for emergency help immediately',
+                        '3. Place hands on center of chest, between nipples',
+                        '4. Push hard and fast at least 2 inches deep',
+                        '5. Give 30 chest compressions at 100-120 per minute',
+                        '6. Tilt head back, lift chin, give 2 rescue breaths',
+                        '7. Continue cycles of 30 compressions and 2 breaths until help arrives'
+                    ]
+                },
+                'choking': {
+                    title: 'Choking Emergency Response',
+                    steps: [
+                        '1. Ask "Are you choking?" - if they can speak/cough, encourage coughing',
+                        '2. If unable to speak/cough/breathe, perform back blows',
+                        '3. Stand behind person, lean them forward',
+                        '4. Give 5 sharp back blows between shoulder blades with heel of hand',
+                        '5. If unsuccessful, perform abdominal thrusts (Heimlich maneuver)',
+                        '6. Stand behind, place hands above navel, thrust inward and upward',
+                        '7. Alternate 5 back blows and 5 abdominal thrusts until object is expelled'
+                    ]
+                },
+                'bleeding': {
+                    title: 'Heavy Bleeding Control',
+                    steps: [
+                        '1. Apply direct pressure to wound with clean cloth or bandage',
+                        '2. If cloth soaks through, add more layers (don\'t remove first layer)',
+                        '3. Elevate injured area above heart level if possible',
+                        '4. If bleeding doesn\'t stop, apply pressure to pressure points',
+                        '5. Never remove objects stuck in wound - stabilize them instead',
+                        '6. Call for emergency help if bleeding is severe',
+                        '7. Treat for shock - lay person down, elevate legs, keep warm'
+                    ]
+                },
+                'burns': {
+                    title: 'Burn Treatment',
+                    steps: [
+                        '1. Remove person from heat source and stop the burning process',
+                        '2. Cool the burn with cool (not cold) running water for 10-20 minutes',
+                        '3. Remove jewelry/clothing from burned area before swelling begins',
+                        '4. Cover burn with sterile, non-adhesive bandage or clean cloth',
+                        '5. Do not apply ice, butter, or home remedies to burns',
+                        '6. For severe burns covering large areas, call emergency services',
+                        '7. Treat for shock and monitor breathing until help arrives'
+                    ]
+                }
+            };
+
+            if (guides[situation]) {
+                const guide = guides[situation];
+                content.innerHTML = `
+                    <h3 style="color: #e74c3c; margin-bottom: 1rem; font-weight: 600;">${guide.title}</h3>
+                    <div style="background: rgba(255, 255, 255, 0.9); padding: 1.5rem; border-radius: 8px; border-left: 4px solid #e74c3c;">
+                        ${guide.steps.map(step => `<p style="margin-bottom: 0.8rem; font-size: 0.95rem; line-height: 1.5;">${step}</p>`).join('')}
+                    </div>
+                    <div style="margin-top: 1rem; padding: 1rem; background: rgba(255, 243, 205, 0.9); border-radius: 8px; border-left: 4px solid #ffc107;">
+                        <strong>⚠️ Important:</strong> These are basic emergency guidelines. Always seek professional medical help for serious situations. Call local emergency services immediately.
+                    </div>
+                `;
+                content.style.display = 'block';
+            }
+        }
+
+        // Voice guide functionality
+        function startVoiceGuide() {
+            if ('speechSynthesis' in window) {
+                const selectedSituation = document.querySelector('#firstAidModal select').value;
+                if (selectedSituation) {
+                    const msg = new SpeechSynthesisUtterance('Starting voice guided first aid instructions. Please listen carefully and follow each step. Remember to call for emergency help when needed.');
+                    msg.rate = 0.8;
+                    msg.volume = 0.8;
+                    window.speechSynthesis.speak(msg);
+                } else {
+                    alert('Please select an emergency situation first to start voice guidance.');
+                }
+            } else {
+                alert('Voice guide functionality will provide step-by-step audio instructions for emergency first aid procedures.');
+            }
+        }
+
+        // Connection info for consultation
+        function showConnectionInfo(connectionType) {
+            const info = {
+                'high': 'High-quality video consultation with screen sharing capabilities and file upload for medical documents.',
+                'low': 'Audio consultation with text messaging and image sharing for symptoms. Optimized for 2G/3G networks.',
+                'offline': 'Store your symptoms and images locally, which will be forwarded to doctors when internet connection becomes available.'
+            };
+            
+            if (info[connectionType]) {
+                alert(`Connection Info: ${info[connectionType]}`);
+            }
+        }
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                if (this.getAttribute('href') !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Add some interactive feedback
+        document.querySelectorAll('.service-card, .quick-card, .feature-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = this.classList.contains('quick-card') ? 
+                    'translateY(-10px) scale(1.02)' : 'translateY(-10px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
